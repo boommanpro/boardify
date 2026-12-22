@@ -74,6 +74,9 @@ describe('图表配置工厂', () => {
     const option = buildFunnelOption(theme, [{ name: '访问', value: 100 }, { name: '下单', value: 25 }])
     const formatter = (option.tooltip as { formatter: (params: unknown) => string }).formatter
     expect(formatter({ name: '下单', value: 25 })).toContain('占首级 25.0%')
+    const label = (option.series as { label: { formatter: (params: unknown) => string } }[])[0].label.formatter
+    expect(label({ name: '支付', value: 186420 })).toBe('支付 186,420')
+    expect(formatter({ name: '支付', value: 186420 })).toContain('186,420（占首级')
   })
   it('仪表盘默认上限 100 并透传指标值', () => {
     const option = buildGaugeOption(theme, { name: 'CPU 使用率', value: 72, unit: '%' })

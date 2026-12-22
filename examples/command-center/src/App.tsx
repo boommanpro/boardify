@@ -77,7 +77,8 @@ export default function App() {
       <RegionMap theme="dark" filters={filters} />
       <div className="flex min-h-0 flex-col gap-3">
         <Panel title="区域排行" className="min-h-0 flex-1" footer="条形按数值升序，小值在下">
-          <Chart option={rankOption} theme="dark" label={`区域 GMV 指数排行：${rank.map(row => `${row.name}${row.value}`).join('、')}`} height={200} />
+          {/* 本面板带 footer（约占 33px），内容区比无 footer 面板矮，图表固定高度须小于内容区，避免 x 轴刻度压到 footer */}
+          <Chart option={rankOption} theme="dark" label={`区域 GMV 指数排行：${rank.map(row => `${row.name}${row.value}`).join('、')}`} height={150} />
         </Panel>
         <Panel title="品类结构" className="min-h-0 flex-1">
           <Chart option={stackedOption} theme="dark" label={`分时段品类结构堆叠：${stacked.series.map(series => series.name).join('、')}`} height={200} />

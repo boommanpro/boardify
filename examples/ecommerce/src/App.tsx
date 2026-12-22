@@ -47,7 +47,7 @@ export default function App() {
     <section aria-label="核心指标" className="metrics">{cards.map(([label, value, detail]) => <Card key={label}><CardHeader><CardDescription>{label}</CardDescription><CardTitle className="metric-value">{value}</CardTitle></CardHeader><CardContent>{detail}</CardContent></Card>)}</section>
     <section className="dashboard-grid" aria-label="经营分析">
       <div className="side-panels left-panels">
-        <BusinessPanel title="支付金额趋势" detail="按日汇总 · 万元" theme={theme} option={businessChart(theme, daily.map(row => row.name.slice(5)), daily.map(row => row.cents / 1000000), 'line')} values={daily.map(row => ({ name: row.name, value: `${money(row.cents)} 元` }))} />
+        <BusinessPanel title="支付金额趋势" detail="按日汇总 · 万元 · 纵轴自适应" theme={theme} option={businessChart(theme, daily.map(row => row.name.slice(5)), daily.map(row => row.cents / 1000000), 'line')} values={daily.map(row => ({ name: row.name, value: `${money(row.cents)} 元` }))} />
         <BusinessPanel title="渠道贡献" detail="支付金额 · 元" theme={theme} option={businessChart(theme, channels.map(row => row.name), channels.map(row => row.cents / 100))} values={channels.map(row => ({ name: row.name, value: `${money(row.cents)} 元` }))} />
         <Card className="funnel-panel"><CardHeader><CardTitle>访问转化漏斗</CardTitle><CardDescription>次数 / 订单 · 支付率 {rate(totals.orders, totals.visits)}</CardDescription></CardHeader><CardContent>{funnel.map((row, index) => <div className="funnel-stage" key={row.name}><div className="funnel-shape" style={{ width: `${100 - index * 22}%` }} /><span>{row.name}</span><strong>{number(row.value)}</strong><small>{rate(row.value, totals.visits)}</small></div>)}</CardContent></Card>
       </div>
