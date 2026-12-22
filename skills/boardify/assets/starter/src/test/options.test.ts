@@ -75,6 +75,13 @@ describe('图表配置工厂', () => {
     const formatter = (option.tooltip as { formatter: (params: unknown) => string }).formatter
     expect(formatter({ name: '下单', value: 25 })).toContain('占首级 25.0%')
   })
+  it('漏斗标签与提示的计数带千分位，不原样输出数值', () => {
+    const option = buildFunnelOption(theme, [{ name: '访问', value: 100000 }, { name: '支付', value: 6412 }])
+    const tooltip = (option.tooltip as { formatter: (params: unknown) => string }).formatter
+    const label = (option.series as { label: { formatter: (params: unknown) => string } }[])[0].label.formatter
+    expect(label({ name: '访问', value: 100000 })).toBe('访问 100,000')
+    expect(tooltip({ name: '支付', value: 6412 })).toBe('支付：6,412（占首级 6.4%）')
+  })
   it('仪表盘默认上限 100 并透传指标值', () => {
     const option = buildGaugeOption(theme, { name: 'CPU 使用率', value: 72, unit: '%' })
     const series = option.series as { max: number; data: { value: number }[] }[]

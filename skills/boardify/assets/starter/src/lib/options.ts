@@ -161,6 +161,7 @@ export function buildRadarOption(theme: ChartTheme, indicators: { name: string; 
 /** 转化漏斗：rows 从大到小排列（数据层负责排序）；ECharts 的 {d}% 以总和为基准，业务口径是逐级占首级比例，故自定义 formatter */
 export function buildFunnelOption(theme: ChartTheme, rows: { name: string; value: number }[]): EChartsOption {
   const first = rows[0]?.value || 1
+  const count = (value: number) => new Intl.NumberFormat('zh-CN').format(value)
   return {
     color: theme.palette,
     textStyle: { color: theme.text },
@@ -169,11 +170,11 @@ export function buildFunnelOption(theme: ChartTheme, rows: { name: string; value
       confine: true,
       formatter: (params: unknown) => {
         const { name, value } = params as { name: string; value: number }
-        return `${name}：${value}（占首级 ${((value / first) * 100).toFixed(1)}%）`
+        return `${name}：${count(value)}（占首级 ${((value / first) * 100).toFixed(1)}%）`
       },
     },
     legend: { bottom: 0, type: 'scroll', icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: theme.text } },
-    series: [{ type: 'funnel', left: '8%', width: '84%', top: 8, bottom: 36, sort: 'descending', gap: 3, data: rows, label: { color: theme.text, formatter: '{b} {c}' }, labelLine: { lineStyle: { color: theme.line } } }],
+    series: [{ type: 'funnel', left: '8%', width: '84%', top: 8, bottom: 36, sort: 'descending', gap: 3, data: rows, label: { color: theme.text, formatter: (params: unknown) => { const { name, value } = params as { name: string; value: number }; return `${name} ${count(value)}` } }, labelLine: { lineStyle: { color: theme.line } } }],
   }
 }
 

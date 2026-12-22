@@ -2,7 +2,9 @@
 
 ## 版本与模块
 
-先记录实际安装版本、锁文件和适用官方文档；不得把 v5 升级说明当作当前版本声明。优先按需引入 echarts/core、需要的图表、组件与渲染器，再调用 use 注册。starter 的 `lib/charts.ts` 为整套件注册了全部图表类型（折线/条形/饼/散点/雷达/热力/漏斗/仪表/地图/打点/飞线），业务工程删减未用的工厂时同步删减注册项，减小产物体积。
+先记录实际安装版本、锁文件和适用官方文档；不得把 v5 升级说明当作当前版本声明。优先按需引入 echarts/core、需要的图表、组件与渲染器，再调用 use 注册。starter 的 `lib/charts.ts` 为整套件注册了全部图表类型（折线/条形/饼/散点/雷达/热力/漏斗/仪表/地图/打点/飞线），业务工程删减未用的工厂时同步删减注册项，减小产物体积。注册项以「系列类型名 ↔ 模块」成对声明，`src/test/charts.test.ts` 用它对照全部工厂输出：漏删注册在单测就报出，反向也会提示删了工厂却留着注册。新补的工厂必须加进该测试的清单。
+
+starter 锁定 ECharts `^6.1.0`（2026-12-22 自 5.6.0 升级：38 项单测、四视口浏览器回归通过，整页像素对比仅抗锯齿级差异）。v6 相对 v5 的行为变化——默认主题与组件默认位置尺寸、坐标轴标签防溢出默认开启、富文本样式继承——在 starter 中由显式底座与主题适配层覆盖，不依赖默认主题。降回 v5 或升级后续大版本后，必须重新做亮暗两套整页截图对比；不得把 v5 升级说明当作当前版本的迁移结论。
 
 | 用途 | 必须核对的模块 |
 | --- | --- |
@@ -48,11 +50,11 @@
 
 - 表格型数据优先使用 dataset，显式声明 dimensions 和 encode；配置、原始数据、业务转换分离。树、图等特殊结构按对应系列使用 series.data。
 - 对同一系列不要同时依赖 dataset 和 series.data 的隐含优先级；明确唯一数据来源。
-- 坐标轴、提示、标签和导出复用格式化函数；单位缩放仅发生一次。百分数、金额、时间采用 requirements.md 的口径。
+- 坐标轴、提示、标签和导出复用格式化函数；单位缩放仅发生一次。百分数、金额、时间采用 requirements.md 的口径。计数类数值统一千分位（`Intl.NumberFormat('zh-CN')`），不用 `{c}` 之类原样输出数值的默认 formatter。
 - 缺失保持缺失语义；零与负值使用真实数值。折线是否跨缺失连线必须由业务决定，不能默认制造连续趋势。
 - 数值比较条形默认从零起；非零基线、双轴、对数轴必须提供业务理由与清晰标识。
 - 显式控制图例、坐标轴标签、网格留白和提示位置；长中文名称允许截断但必须能查看全文。
-- tooltip 优先文本或安全渲染模式；使用 HTML formatter 时必须转义所有不可信字段，禁止拼接接口返回 HTML。
+- tooltip 优先文本或安全渲染模式；使用 HTML formatter 时必须转义所有不可信字段，禁止拼接接口返回 HTML。保持 `echarts >= 6.1.0`：此前版本的 lines 系列默认 tooltip 不转义数据项 `name`（CVE-2026-45249）。
 
 ## option 底座与模板
 
@@ -153,7 +155,7 @@ export function buildShareOption(rows) {
 
 ## 来源与无法验证项
 
-调研日期：2026-10-15；以下官方正文均已读取。
+调研日期：2026-10-15；以下官方正文均已读取。v6 升级说明为 2026-12-22 补充读取。
 
 | 来源 | 支撑结论 |
 | --- | --- |
@@ -163,5 +165,7 @@ export function buildShareOption(rows) {
 | https://echarts.apache.org/handbook/en/concepts/event/ | 事件参数、查询过滤、legendselectchanged、dispatchAction |
 | https://echarts.apache.org/handbook/en/best-practices/aria/ | 描述与纹理能力；属性写法存在需按版本复核处 |
 | https://echarts.apache.org/handbook/en/basics/release-note/v5-upgrade-guide/ | v5 移除内置 GeoJSON、默认导出等迁移变化 |
+| https://echarts.apache.org/handbook/en/basics/release-note/v6-upgrade-guide/ | v6 默认主题、组件默认位置尺寸、标签防溢出与富文本继承等行为变化；未覆盖的变更须以实测为准 |
+| https://github.com/advisories/GHSA-fgmj-fm8m-jvvx | CVE-2026-45249：lines 系列默认 tooltip 对数据项 name 不转义，影响 < 6.1.0 |
 
 上述官方文档调研不构成 ECharts 运行验证；starter 已声明 ECharts 依赖并提供锁文件，但具体版本兼容性、浏览器、渲染器颜色格式、内存曲线与性能仍须以目标工程实测为准。以上用例是强制验收要求，不是已通过的测试结果。
