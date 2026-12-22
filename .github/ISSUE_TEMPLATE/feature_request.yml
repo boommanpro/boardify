@@ -1,0 +1,51 @@
+name: 场景需求
+description: 想要新的场景配方、图表工厂、配色或交互能力
+title: "[需求] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        boardify 按场景配方组织组件、图表与配色。描述清楚你的业务场景，比描述实现方式更有帮助。
+  - type: textarea
+    id: scene
+    attributes:
+      label: 业务场景
+      description: 谁在看这块看板，看完要做什么决定
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: 期望形态
+      options:
+        - Web 看板（响应式，亮暗可切换）
+        - 数据大屏（16:9 定屏）
+        - 不确定，希望 Agent 给出建议
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: 关键指标与图表
+      description: 需要展示的指标、想要的图表（趋势 / 排行 / 占比 / 漏斗 / 地图等），不确定的可以留空
+  - type: dropdown
+    id: map
+    attributes:
+      label: 是否涉及地图
+      options:
+        - 不涉及
+        - 涉及，地图资源与授权已具备
+        - 涉及，授权尚未确认
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: 现有配方哪里不满足
+      description: 如果六大场景配方里已有接近的，说明差在哪
+  - type: textarea
+    id: refs
+    attributes:
+      label: 参考截图或链接
+      description: 可选。注意不要粘贴未获授权的地图数据

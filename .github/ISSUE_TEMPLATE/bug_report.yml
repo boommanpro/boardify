@@ -1,0 +1,72 @@
+name: 问题反馈
+description: 技能执行出错、看板渲染异常或验证不通过
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。boardify 的交付以验证为准，请尽量附上门禁状态、命令输出与截图，便于复现。
+  - type: input
+    id: agent
+    attributes:
+      label: 使用的 Agent 与模型
+      placeholder: 例如 Claude Code / Trae CN / Cursor，以及模型名
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 触发语句
+      description: 你对 Agent 说的原话
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 安装方式（npx skills add / 手动复制）
+        2. 执行了什么
+        3. 看到了什么
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 贴出控制台报错、门禁结论（通过 / 失败 / 受阻）或截图
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: 操作系统、Node.js 版本、目标工程是否已有代码
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 问题出在哪
+      options:
+        - 需求确认阶段
+        - 工程初始化
+        - 图表渲染
+        - 地图与下钻
+        - 主题 / 配色
+        - 验证与交付
+        - 文档或安装说明
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与截图
+      render: shell

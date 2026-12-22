@@ -1,6 +1,11 @@
 ---
 name: boardify
 description: 构建可维护的 React 与 Vite 数据大盘，统一 shadcn/ui、ECharts、本地地图与交付验证。当用户要求制作大盘、数据驾驶舱、地图下钻看板或使用 boardify 时使用。不用于单张静态图表或后端服务开发。
+license: MIT
+compatibility: 需要 Node.js 22.12 或更高版本，并在支持 Agent Skills 规范的 Agent 中使用；起始工程锁定 React 19、Vite 6、ECharts 6.1、Tailwind CSS 4。真实地图数据需自行取得授权。
+metadata:
+  author: boommanpro
+  version: "1.0.0"
 ---
 
 # Boardify
@@ -63,7 +68,7 @@ npm run dev
 
 真实中国区域常含 MultiPolygon。接入前扩展运行时校验器、类型与测试，禁止丢弃岛屿或强转 Polygon。行政区代码按字符串保存；未知子级不生成边界。资源覆盖不足时禁用对应下钻并说明原因。
 
-真实业务接入前读取 [电商示例实践](references/ecommerce.md)。完整示例工程维护于仓库 `examples` 分支（`examples/ecommerce` 单屏电商大盘、`examples/agriculture` 农业大屏），在线演示见 GitHub Pages；本分支技能目录内不含示例工程。示例采集脚本必须显式指定目标目录及 `--learning-only`，不得覆盖 starter；该参数只声明用途，不产生授权。源属性码与 series.name 均须统一为字符串，并验证色阶及真实图形点击，不能只验收行政区按钮。
+真实业务接入前读取 [电商示例实践](references/ecommerce.md)。完整示例工程维护于仓库 `examples` 分支（`ecommerce` 单屏电商大盘、`agriculture` 农业大屏、`ops-monitor` 运维监控、`sales-growth` 增长分析、`command-center` 指挥大屏），在线演示见 GitHub Pages；本分支技能目录内不含示例工程。示例采集脚本必须显式指定目标目录及 `--learning-only`，不得覆盖 starter；该参数只声明用途，不产生授权。源属性码与 series.name 均须统一为字符串，并验证色阶及真实图形点击，不能只验收行政区按钮。
 
 ## 4. 强制验证
 

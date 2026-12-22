@@ -10,8 +10,13 @@ coverage/
 *.tmp
 *.swp
 
-# 设计视觉稿等一次性中间产物
+# 设计视觉稿等一次性中间产物（截图、视频插件输出等）
 design-preview/
+.screenshots/
+.video_agent/
+out/
+playwright-report/
+test-results/
 
 # 地图数据：DataV GeoAtlas 资源仅供学习交流，未取得公开再分发许可，不纳入版本库
 **/public/maps/

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用疑问
+    url: https://github.com/boommanpro/boardify#常见问题
+    about: 先看 README 的常见问题；仍未解决再按“问题反馈”提交
+  - name: 安全问题
+    url: https://github.com/boommanpro/boardify/blob/main/SECURITY.md
+    about: 请勿公开提交漏洞，按 SECURITY.md 私密报告
