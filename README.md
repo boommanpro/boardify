@@ -1,6 +1,6 @@
 # Boardify
 
-> 本分支为示例维护分支：包含完整 `examples/` 示例工程，push 时自动构建并通过 GitHub Pages 发布演示（电商大盘与农业大屏）。技能本体与文档请看 `main` 分支。
+> 本分支为示例维护分支：包含完整 `examples/` 示例工程（5 个），push 时自动构建并通过 GitHub Pages 发布演示。技能本体与文档请看 `main` 分支。
 
 可维护的**数据大盘 / 数据看板 / 数据大屏**构建技能（Agent Skill），技术栈固定为 **React + Vite + TypeScript + shadcn/ui + ECharts**，内置中国地图本地化、省市区下钻、强制交付验证与证据门禁。
 
@@ -21,9 +21,12 @@
 
 ```text
 boardify/
-├── README.md                    # 本文件：仓库说明与安装指南
-├── LICENSE                      # MIT（地图等第三方数据除外，见文末例外说明）
-├── .github/workflows/ci.yml     # CI：技能校验 + 各工程 lint / test / build
+├── README.md                    # 本文件：示例分支说明
+├── LICENSE                      # MIT（地图等第三方数据除外，见 NOTICE）
+├── NOTICE                       # 第三方地图等资源的许可说明
+├── .github/
+│   ├── pages/index.html         # 在线演示索引页
+│   └── workflows/               # ci.yml（技能校验 + 5 个示例 lint / test / build）、deploy-pages.yml（发布演示）
 ├── skills/                      # 标准技能目录（anthropics/skills 布局）
 │   └── boardify/                # 技能本体：SKILL.md + references + scripts + assets
 │       ├── SKILL.md             # 技能入口：流程、固定边界、硬性规则、文件地图
@@ -34,6 +37,7 @@ boardify/
 │       │   ├── echarts.md       # 选型矩阵、生命周期、option 模板、故障速查
 │       │   ├── china-maps.md    # DataV 事实、adcode 表、坐标表、下钻坑、许可门禁
 │       │   ├── ecommerce.md     # 电商单屏示例实践
+│       │   ├── scenarios.md     # 六大场景配方
 │       │   └── delivery-validation.md  # 14 项门禁、证据格式、自动化技巧、故障速查
 │       ├── scripts/
 │       │   ├── init.mjs         # 复制 starter 到新工程
@@ -44,8 +48,11 @@ boardify/
 │           ├── starter/         # 可运行模板（合成地图，非真实行政区）
 │           └── templates/       # 需求记录 / 验收记录 / 交付清单
 └── examples/
-    ├── ecommerce/               # 单屏电商大盘示例（本地真实地图、省市区下钻）
-    └── agriculture/             # 全国农业 16:9 数据大屏示例（省市区下钻、缩放平移）
+    ├── ecommerce/               # 单屏电商大盘（本地真实地图、省市区下钻）
+    ├── agriculture/             # 全国农业 16:9 数据大屏（省市区下钻、缩放平移）
+    ├── ops-monitor/             # 运维监控看板（amber，15 秒自动刷新）
+    ├── sales-growth/            # 销售增长分析看板（violet，漏斗 / 留存 / 分层）
+    └── command-center/          # 营销活动指挥大屏（midnight，合成地图三级下钻）
 ```
 
 ## 安装（把技能装进你的 Agent）
@@ -119,10 +126,10 @@ npm run dev
 
 技能自带校验流水线，且诚实区分“自动化通过”与“浏览器验收”：
 
-- `validate.mjs` / `verify.mjs`：模板 lint + 17 项测试 + 类型检查 + 生产构建，浏览器证据如实标“未验证”。
+- `validate.mjs` / `verify.mjs`：模板 lint + 单元测试 + 类型检查 + 生产构建，浏览器证据如实标“未验证”。
 - 电商示例：7 项业务测试 + 真实 Chromium 三尺寸浏览器回归（2560 / 1920 / 1366，含下钻、异常恢复、全屏、阻断外网本地加载）。
 - CI：`.github/workflows/ci.yml` 在推送与 PR 时自动执行技能校验及三个工程的 lint / test / build。
 
 ## 许可
 
-技能文档与代码基于 [LICENSE](LICENSE)（MIT）分发；地图与示例数据许可、审图合规须另行确认，详见 `skills/boardify/references/china-maps.md`。未走完适用门禁的交付一律保持“受阻”状态，不宣称验收完成。
+技能文档与代码基于 [LICENSE](LICENSE)（MIT）分发；地图与示例数据不在 MIT 范围内，许可以及审图合规须另行确认，详见 [NOTICE](NOTICE) 与 `skills/boardify/references/china-maps.md`。未走完适用门禁的交付一律保持“受阻”状态，不宣称验收完成。
