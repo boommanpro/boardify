@@ -62,7 +62,7 @@ jobs:
         run: npm run build
 
   agriculture:
-    name: 农业示例（test / build）
+    name: 农业示例（lint / test / build）
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,9 +74,81 @@ jobs:
       - name: 安装依赖
         working-directory: examples/agriculture
         run: npm ci
+      - name: lint
+        working-directory: examples/agriculture
+        run: npm run lint
       - name: test
         working-directory: examples/agriculture
         run: npm test
       - name: build（含类型检查）
         working-directory: examples/agriculture
+        run: npm run build
+
+  ops-monitor:
+    name: 运维示例（lint / test / build）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/ops-monitor/package-lock.json
+      - name: 安装依赖
+        working-directory: examples/ops-monitor
+        run: npm ci
+      - name: lint
+        working-directory: examples/ops-monitor
+        run: npm run lint
+      - name: test
+        working-directory: examples/ops-monitor
+        run: npm test
+      - name: build（含类型检查）
+        working-directory: examples/ops-monitor
+        run: npm run build
+
+  sales-growth:
+    name: 增长示例（lint / test / build）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/sales-growth/package-lock.json
+      - name: 安装依赖
+        working-directory: examples/sales-growth
+        run: npm ci
+      - name: lint
+        working-directory: examples/sales-growth
+        run: npm run lint
+      - name: test
+        working-directory: examples/sales-growth
+        run: npm test
+      - name: build（含类型检查）
+        working-directory: examples/sales-growth
+        run: npm run build
+
+  command-center:
+    name: 指挥中心示例（lint / test / build）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/command-center/package-lock.json
+      - name: 安装依赖
+        working-directory: examples/command-center
+        run: npm ci
+      - name: lint
+        working-directory: examples/command-center
+        run: npm run lint
+      - name: test
+        working-directory: examples/command-center
+        run: npm test
+      - name: build（含类型检查）
+        working-directory: examples/command-center
         run: npm run build
