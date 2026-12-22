@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 2 * * 1" # 每周一次：依赖安全通告会随时间新增，代码不变也要复查
+
+permissions:
+  contents: read
 
 jobs:
   skill:
@@ -31,6 +36,12 @@ jobs:
       - name: 安装依赖
         working-directory: skills/boardify/assets/starter
         run: npm ci
+      - name: 依赖安全审计
+        # 生产依赖零容忍；开发依赖只在 high 及以上阻断，避免纯工具链通告卡住交付
+        working-directory: skills/boardify/assets/starter
+        run: |
+          npm audit --omit=dev --audit-level=low
+          npm audit --audit-level=high
       - name: lint
         working-directory: skills/boardify/assets/starter
         run: npm run lint
