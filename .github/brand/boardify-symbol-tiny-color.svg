@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">boardify</title>
+  <g id="symbol"><rect id="screen" x="40" y="50" width="176" height="118" rx="10" fill="#F4F6F3"/><path id="frame" fill="#0F1C26" fill-rule="evenodd" d="M46 34H210A22 22 0 0 1 232 56V162A22 22 0 0 1 210 184H46A22 22 0 0 1 24 162V56A22 22 0 0 1 46 34ZM50 50H206A10 10 0 0 1 216 60V158A10 10 0 0 1 206 168H50A10 10 0 0 1 40 158V60A10 10 0 0 1 50 50ZM115 184H141V206H115ZM86 206H170A8 8 0 0 1 178 214V222H78V214A8 8 0 0 1 86 206Z"/><rect id="panel1" x="56" y="74" width="144" height="30" rx="8" fill="#0F6B4A"/><rect id="panel2" x="56" y="114" width="66" height="38" rx="8" fill="#1FA971"/><rect id="panel3" x="130" y="114" width="70" height="38" rx="8" fill="#0F6B4A"/></g>
+</svg>
